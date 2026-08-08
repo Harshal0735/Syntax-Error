@@ -6,7 +6,7 @@ const translations = {
         navFindDoctors: "Find Doctors", navScanner: "Smart Scanner", navAiTriage: "AI Triage", navVault: "Vault", navDashboard: "Dashboard",
         heroBadge: "#1 Healthcare Platform in India", heroTitle: "Advanced Healthcare,<br><span class='text-gradient'>Made Accessible.</span>",
         heroSub: "Consult top-tier specialists, track your medical history securely, and get AI-driven health insights instantly.",
-        trust1: "HIPAA Compliant", trust2: "4.9/5 Patient Rating", trust3: "Verified Indian Doctors",
+        trust1: "WHO Compliant", trust2: "4.9/5 Patient Rating", trust3: "Verified Indian Doctors",
         filterTitle: "Filters", specialtyPlaceholder: "Specialty (e.g., Cardiology)", locationPlaceholder: "Location (e.g., Nagpur)", searchBtn: "Search Specialists",
         scannerSub: "Point your camera or upload an image of a prescription/pill. Our AI extracts the details instantly.",
         camStarting: "Starting Camera...", scanBtn: "Capture & Scan", uploadBtn: "Upload Image", resetBtn: "Reset",
@@ -24,7 +24,7 @@ const translations = {
         navFindDoctors: "डॉक्टर खोजें", navScanner: "स्मार्ट स्कैनर", navAiTriage: "AI जांच", navVault: "वॉल्ट", navDashboard: "डैशबोर्ड",
         heroBadge: "भारत का #1 हेल्थकेयर प्लेटफॉर्म", heroTitle: "उन्नत स्वास्थ्य सेवा,<br><span class='text-gradient'>अब सुलभ।</span>",
         heroSub: "शीर्ष विशेषज्ञों से परामर्श लें, अपना चिकित्सा इतिहास ट्रैक करें, और AI स्वास्थ्य अंतर्दृष्टि प्राप्त करें।",
-        trust1: "HIPAA प्रमाणित", trust2: "4.9/5 मरीज रेटिंग", trust3: "सत्यापित भारतीय डॉक्टर",
+        trust1: "WHO प्रमाणित", trust2: "4.9/5 मरीज रेटिंग", trust3: "सत्यापित भारतीय डॉक्टर",
         filterTitle: "फ़िल्टर", specialtyPlaceholder: "विशेषज्ञता (जैसे, कार्डियोलॉजी)", locationPlaceholder: "स्थान (जैसे, नागपुर)", searchBtn: "विशेषज्ञ खोजें",
         scannerSub: "अपने डिवाइस के कैमरे को नुस्खे या गोली पर इंगित करें। हमारा AI तुरंत विवरण निकालेगा।",
         camStarting: "कैमरा शुरू हो रहा है...", scanBtn: "स्कैन करें", uploadBtn: "छवि अपलोड करें", resetBtn: "रीसेट करें",
@@ -42,7 +42,7 @@ const translations = {
         navFindDoctors: "डॉक्टर शोधा", navScanner: "स्मार्ट स्कॅनर", navAiTriage: "AI तपासणी", navVault: "वॉल्ट", navDashboard: "डॅशबोर्ड",
         heroBadge: "भारतातील #1 हेल्थकेअर प्लॅटफॉर्म", heroTitle: "प्रगत आरोग्य सेवा,<br><span class='text-gradient'>आता सुलभ.</span>",
         heroSub: "उत्कृष्ट तज्ञांचा सल्ला घ्या, तुमचा वैद्यकीय इतिहास ट्रॅक करा आणि AI आरोग्य अंतर्दृष्टी मिळवा.",
-        trust1: "HIPAA प्रमाणित", trust2: "4.9/5 रुग्ण रेटिंग", trust3: "सत्यापित भारतीय डॉक्टर",
+        trust1: "WHO प्रमाणित", trust2: "4.9/5 रुग्ण रेटिंग", trust3: "सत्यापित भारतीय डॉक्टर",
         filterTitle: "फिल्टर", specialtyPlaceholder: "विशेषज्ञता", locationPlaceholder: "स्थान (उदा. नागपूर)", searchBtn: "तज्ञ शोधा",
         scannerSub: "तुमच्या डिव्हाइसचा कॅमेरा प्रिस्क्रिप्शनवर किंवा गोळीवर दाखवा. आमचे AI त्वरित तपशील काढेल.",
         camStarting: "कॅमेरा सुरू होत आहे...", scanBtn: "स्कॅन करा", uploadBtn: "प्रतिमा अपलोड करा", resetBtn: "रीसेट करा",
@@ -65,7 +65,7 @@ let currentLang = 'en';
 // ==========================================================================
 const mockDoctors = [
     { id: 1, name: "Dr. Anirudh Sharma", specialty: "Cardiologist", location: "Nagpur, MH", rating: 4.9, img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=150&q=80" },
-    { id: 2, name: "Dr. Priya Deshmukh", specialty: "Orthopedic Surgeon", location: "Wanadongri, MH", rating: 4.8, img: "https://thumbs.dreamstime.com/b/indian-female-doctor-22957497.jpg" },
+    { id: 2, name: "Dr. Priya Deshmukh", specialty: "Orthopedic Surgeon", location: "Wanadongri, MH", rating: 4.8, img: "https://www.shutterstock.com/image-photo/closeup-lady-doctor-folding-arms-260nw-2453086223.jpg" },
     { id: 3, name: "Dr. Siddharth Kale", specialty: "Neurologist", location: "Mumbai, MH", rating: 4.9, img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=150&q=80" },
     { id: 4, name: "Dr. Neha Patil", specialty: "General Physician", location: "Pune, MH", rating: 4.7, img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80" },
     { id: 5, name: "Dr. Rohan Iyer", specialty: "Sports Medicine", location: "Nagpur, MH", rating: 4.6, img: "https://images.unsplash.com/photo-1618498082410-b4aa22193b38?auto=format&fit=crop&w=150&q=80" }
@@ -84,25 +84,45 @@ const locationsList = [...new Set(mockDoctors.map(d => d.location))];
 // 3. CORE UTILITIES & THEME/LANG
 // ==========================================================================
 document.addEventListener("DOMContentLoaded", () => {
-    // 🔴 FETCH SAVED LANGUAGE FROM LOGIN PAGE
-    const savedLang = localStorage.getItem('cura-lang') || 'en';
-    document.getElementById('lang-select').value = savedLang;
-    changeLanguage(savedLang);
-    
-    // 🔴 FETCH LOGGED-IN USER FROM DATABASE
+    // 🔴 1. AUTH GUARD: Check if user is logged in
     const activeUser = localStorage.getItem('cura-active-user');
-    if (activeUser) {
-        // Update the dashboard with the user's real name!
-        document.querySelector('.profile-card h2').innerText = activeUser;
+    
+    // If nobody is logged in, redirect to login page immediately
+    if (!activeUser) {
+        window.location.href = 'auth.html';
+        return; // Stop the rest of the script from running
     }
+
+    // 🔴 2. FETCH LOGGED-IN USER FROM DATABASE
+    // Update the dashboard with the user's real name
+    const profileName = document.querySelector('.profile-card h2');
+    if (profileName) {
+        profileName.innerText = activeUser;
+    }
+
+    // 🔴 3. FETCH SAVED LANGUAGE
+    const savedLang = localStorage.getItem('cura-lang') || 'en';
+    const langSelect = document.getElementById('lang-select');
+    if (langSelect) langSelect.value = savedLang;
+    changeLanguage(savedLang);
     
     renderRecords();
     
+    // 🔴 4. LOAD THEME
     if(localStorage.getItem('cura-theme') === 'dark') {
         document.body.setAttribute('data-theme', 'dark');
-        document.getElementById('theme-toggle').innerHTML = '<i class="fa-solid fa-sun"></i>';
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
     }
 });
+
+// 🔴 5. LOGOUT FUNCTION
+function logout() {
+    // Remove the user from the active session
+    localStorage.removeItem('cura-active-user');
+    // Redirect back to login
+    window.location.href = 'auth.html';
+}
 
 function toggleTheme() {
     const body = document.body;
