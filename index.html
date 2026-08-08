@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURA - Premium Digital Healthcare</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. PREMIUM NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-notes-medical"></i></div>
+            <span>CURA</span>
+        </div>
+        
+        <div class="nav-controls">
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="switchTab('search', this)"><i class="fa-solid fa-user-doctor"></i> Find Doctors</button>
+                <button class="nav-btn" onclick="switchTab('scanner', this)"><i class="fa-solid fa-camera-viewfinder"></i> Smart Scanner</button>
+                <button class="nav-btn" onclick="switchTab('ai-checker', this)"><i class="fa-solid fa-robot"></i> AI Triage</button>
+                <button class="nav-btn" onclick="switchTab('records', this)"><i class="fa-solid fa-file-shield"></i> Official Records</button>
+            </div>
+            
+            <div class="divider"></div>
+
+            <div class="user-profile">
+                <i class="fa-regular fa-bell notification-bell"></i>
+                <!-- Realistic Avatar -->
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Profile" class="avatar">
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero" id="hero-header">
+        <div class="hero-content">
+            <span class="badge">#1 Healthcare Platform in India</span>
+            <h1>Advanced Healthcare,<br><span class="text-gradient">Made Accessible.</span></h1>
+            <p>Consult top-tier specialists, track your medical history securely, and get AI-driven health insights instantly.</p>
+            
+            <div class="trust-badges">
+                <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> <span>HIPAA Compliant</span></div>
+                <div class="trust-item"><i class="fa-solid fa-star"></i> <span>4.9/5 Patient Rating</span></div>
+                <div class="trust-item"><i class="fa-solid fa-user-check"></i> <span>Verified Doctors</span></div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/4056815/pexels-photo-4056815.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Doctor Team">
+        </div>
+    </header>
+
+    <!-- 3. MAIN WORKSPACE (TABS) -->
+    <div class="main-container">
+        
+        <!-- TAB A: Doctor Search with Auto-Suggest -->
+        <section id="search-section" class="tab-content active">
+            <div class="search-layout">
+                <aside class="sidebar">
+                    <h3><i class="fa-solid fa-filter"></i> Filters</h3>
+                    
+                    <div class="input-wrapper">
+                        <div class="input-group">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            <input type="text" id="filter-specialty" placeholder="Specialty (e.g., Cardiology)" oninput="showSuggestions('specialty')">
+                        </div>
+                        <div id="suggest-specialty" class="suggestions-box"></div>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <div class="input-group">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="filter-location" placeholder="Location (e.g., Nagpur)" oninput="showSuggestions('location')">
+                        </div>
+                        <div id="suggest-location" class="suggestions-box"></div>
+                    </div>
+
+                    <button class="primary-btn" onclick="filterDoctors()">Search Specialists</button>
+                </aside>
+                <div class="doctors-grid" id="doctors-container">
+                    <!-- Cards go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB B: AI Vision Smart Scanner -->
+        <section id="scanner-section" class="tab-content">
+            <div class="scanner-container">
+                <div class="scanner-header">
+                    <h2><i class="fa-solid fa-expand"></i> CURA Vision AI</h2>
+                    <p>Point your camera or upload an image of a prescription/pill. Our AI extracts the details instantly.</p>
+                </div>
+                
+                <div class="camera-wrapper" id="camera-wrapper">
+                    <!-- AR Corners -->
+                    <div class="corner top-left"></div><div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div><div class="corner bottom-right"></div>
+                    
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <canvas id="capture-canvas" style="display: none; width: 100%; height: 100%; object-fit: cover;"></canvas>
+                    <img id="upload-preview" style="display: none; width: 100%; height: 100%; object-fit: cover;" alt="Preview">
+                    
+                    <div class="scan-laser" id="scan-laser"></div>
+                    <div class="camera-overlay-msg" id="camera-fallback-msg">
+                        <i class="fa-solid fa-video"></i><br>Ready to scan.
+                    </div>
+                </div>
+
+                <div class="scanner-controls">
+                    <button class="primary-btn" id="btn-scan-rx" onclick="processImage('rx')"><i class="fa-solid fa-camera"></i> Capture & Scan</button>
+                    
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    <button class="outline-btn" id="btn-upload" onclick="document.getElementById('image-upload').click()"><i class="fa-solid fa-image"></i> Upload Image</button>
+                    
+                    <button class="outline-btn" id="btn-retake" style="display:none;" onclick="resetScanner()"><i class="fa-solid fa-rotate-right"></i> Reset</button>
+                </div>
+
+                <div id="scan-results" class="scan-results hidden"></div>
+            </div>
+        </section>
+
+        <!-- TAB C: AI Symptom Checker -->
+        <section id="ai-checker-section" class="tab-content">
+            <div class="ai-container">
+                <div class="ai-header">
+                    <h2><i class="fa-solid fa-robot"></i> CURA AI Triage</h2>
+                    <p>Describe how you are feeling, and our AI will recommend the right specialist.</p>
+                </div>
+                <div class="ai-chat-box" id="ai-chat-box">
+                    <div class="ai-msg received">
+                        <div class="ai-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="msg-content">Hello! I am CURA AI. Please describe your symptoms.</div>
+                    </div>
+                </div>
+                <div class="ai-input-area">
+                    <input type="text" id="ai-input" placeholder="Describe your symptoms here...">
+                    <button onclick="analyzeSymptoms()"><i class="fa-solid fa-wand-magic-sparkles"></i> Analyze</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB D: Official Health Records -->
+        <section id="records-section" class="tab-content">
+            <div class="records-container">
+                <div class="records-header">
+                    <h2><i class="fa-solid fa-file-shield"></i> Official Health Records Vault</h2>
+                    <button class="primary-btn" style="width:auto;"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Record</button>
+                </div>
+                <div class="vault-info">
+                    <p><i class="fa-solid fa-lock"></i> All records are encrypted and synced with official government registries.</p>
+                </div>
+                <div id="records-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 4. FULL FOOTER SECTION -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="color:white;"><i class="fa-solid fa-notes-medical"></i> CURA</div>
+                <p>Revolutionizing digital healthcare with transparency, speed, and AI-driven insights.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Patients</h4>
+                <a href="#">Find a Doctor</a>
+                <a href="#">Book Appointments</a>
+                <a href="#">Video Consults</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CURA Healthcare Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 5. FLOATING ELEMENTS & MODALS -->
+    
+    <!-- Emergency SOS Button -->
+    <button class="sos-btn" onclick="triggerEmergency()">
+        <i class="fa-solid fa-truck-medical"></i> SOS Tracker
+    </button>
+
+    <!-- Emergency Tracker Modal -->
+    <div id="emergency-tracker" class="modal">
+        <div class="tracker-content">
+            <div class="tracker-header">
+                <i class="fa-solid fa-circle-exclamation blink-icon"></i>
+                <h2>Emergency Dispatch</h2>
+                <span class="close-btn" onclick="closeTracker()">&times;</span>
+            </div>
+            <div class="tracker-status">
+                <div class="status-step active" id="step-1"><i class="fa-solid fa-satellite-dish"></i> <p>Locating...</p></div>
+                <div class="status-step" id="step-2"><i class="fa-solid fa-truck-medical"></i> <p>Dispatched</p></div>
+                <div class="status-step" id="step-3"><i class="fa-solid fa-stopwatch"></i> <p>Arriving</p></div>
+            </div>
+            <div class="map-simulation">
+                <div class="radar-pulse"></div>
+                <div class="user-marker"><i class="fa-solid fa-street-view"></i></div>
+                <div class="ambulance-marker" id="amb-marker"><i class="fa-solid fa-truck-medical"></i></div>
+            </div>
+            <div class="tracker-info">
+                <p><strong><i class="fa-solid fa-location-crosshairs"></i> Loc:</strong> <span id="gps-coords">Fetching GPS...</span></p>
+                <p><strong><i class="fa-regular fa-clock"></i> ETA:</strong> <span id="gps-eta" class="eta-text" style="color:var(--accent-red)">Calculating...</span></p>
+            </div>
+            <button class="outline-btn" style="width:100%; margin-top:10px;" onclick="closeTracker()">Cancel Call</button>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Confirm Appointment</h2>
+            <div class="doctor-profile-preview" id="booking-doctor-preview"></div>
+            <form id="booking-form" onsubmit="submitBooking(event)">
+                <label>Select Date:</label>
+                <input type="date" required id="booking-date" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px;">
+                <label style="margin-top:15px; display:block;">Select Time:</label>
+                <select required id="booking-time" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; margin-bottom:20px;">
+                    <option value="">--</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:30 AM">11:30 AM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                </select>
+                <button type="submit" class="primary-btn" style="width:100%;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+    
+    <!-- Link to our JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
