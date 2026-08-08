@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURA - Secure Login & Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <!-- Left Side: Indian Branding & Imagery -->
+        <div class="auth-banner">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-notes-medical"></i></div>
+                    <span>CURA India</span>
+                </div>
+                <h2>Swasth Bharat,<br>Samriddh Bharat.</h2>
+                <p>Join India's most trusted digital healthcare network. Access top specialists, manage your ABDM-compliant health records, and get AI-driven triage.</p>
+                
+                <div class="trust-badges-auth">
+                    <div class="trust-item"><i class="fa-solid fa-shield-check"></i> ABDM Compliant</div>
+                    <div class="trust-item"><i class="fa-solid fa-lock"></i> 256-bit Encryption</div>
+                </div>
+
+                <div class="made-in-india">
+                    Made with <i class="fa-solid fa-heart" style="color: #e11d48;"></i> in India
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Forms -->
+        <div class="auth-form-section">
+            
+            <!-- Language Toggle (Consistent with Main Site) -->
+            <div class="auth-top-bar">
+                <div class="lang-wrapper">
+                    <i class="fa-solid fa-globe"></i>
+                    <select>
+                        <option>English</option>
+                        <option>हिंदी</option>
+                        <option>मराठी</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Form Wrapper -->
+            <div class="form-wrapper">
+                
+                <!-- Toggle Buttons -->
+                <div class="form-toggle">
+                    <button class="toggle-btn active" onclick="switchForm('login')" id="btn-login">Sign In</button>
+                    <button class="toggle-btn" onclick="switchForm('register')" id="btn-register">Create Account</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+                    <div class="form-header">
+                        <h3>Welcome Back</h3>
+                        <p>Sign in to access your dashboard and records.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Mobile Number or Email</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="text" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password / OTP</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="Enter password or OTP" required>
+                        </div>
+                        <a href="#" class="forgot-password">Get OTP via SMS?</a>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="submit-login">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="register-form" class="auth-form" onsubmit="handleAuth(event, 'register')">
+                    <div class="form-header">
+                        <h3>Join CURA</h3>
+                        <p>Create a free account to manage your health digitally.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Full Name (As per Aadhaar)</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" placeholder="e.g. Rahul Deshmukh" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Mobile Number</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                            <input type="tel" placeholder="+91" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Create Password</label>
+                        <div class="input-field">
+                            <i class="fa-solid fa-key"></i>
+                            <input type="password" placeholder="Min. 8 characters" required>
+                        </div>
+                    </div>
+
+                    <div class="terms-check">
+                        <input type="checkbox" required id="terms">
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> & <a href="#">ABDM Privacy Policy</a>.</label>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="submit-register">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
